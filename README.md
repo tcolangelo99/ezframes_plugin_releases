@@ -2,7 +2,7 @@
 
 Public release assets for installers and auto-updates.
 
-Windows: `EzFramesPluginInstaller-vX.Y.Z.exe`. Mac (Apple silicon): `EzFrames-X.Y.Z.pkg`, see [Mac](#mac).
+Windows: `EzFramesPluginInstaller-vX.Y.Z.exe`. Mac (Apple silicon): `EzFrames-X.Y.Z.pkg`.
 
 ## Extreme pack
 
@@ -263,98 +263,3 @@ listed with their sources and full license texts in
 [THIRD_PARTY_NOTICES.txt](https://github.com/tcolangelo99/ezframes_plugin_releases/releases/download/trt-assets-v2/THIRD_PARTY_NOTICES.txt)
 on the [`trt-assets-v2` release](https://github.com/tcolangelo99/ezframes_plugin_releases/releases/tag/trt-assets-v2)
 (Upscale Turbo's model files: the [`trt-assets-v3` release](https://github.com/tcolangelo99/ezframes_plugin_releases/releases/tag/trt-assets-v3)).
-
-## Mac
-
-EzFrames runs in After Effects on a Mac the same way it does on Windows: the same panel, the same jobs, the same
-Apply and Revert. This section covers what is different on a Mac.
-
-### What you need
-
-- A Mac with Apple silicon (M1 or newer) and macOS 14 Sonoma or newer. Intel Macs are not supported.
-- After Effects 2022 or newer.
-- For Extreme, Depth Map and Normal Map: 16 GB of memory. Normal Map's High quality: 32 GB.
-
-### What works on a Mac
-
-Everything in the panel except Balanced Turbo and Upscale Turbo, which need an NVIDIA graphics card and stay Windows
-only:
-
-| Feature | Mac |
-|---|---|
-| Dead-frame removal, Count Motion On (Whole frame and Characters) | Yes |
-| Interpolation: Performance, Balanced, Quality, Custom | Yes |
-| Interpolation: Extreme (with the Extreme pack) | Yes, on the Mac's graphics (slow: see below) |
-| Interpolation: Balanced Turbo | No (NVIDIA, Windows only) |
-| Upscale (Real-CUGAN, Real-ESRGAN) | Yes |
-| Upscale Turbo | No (NVIDIA, Windows only) |
-| Split into Scenes and Rejoin | Yes |
-| Depth Map and Normal Map (with the Extreme pack) | Yes, on the Mac's graphics |
-| Relight Selected Layer | Yes |
-| Send a Job to Developer, Workspace clean-up, updates | Yes |
-
-The NVIDIA choices are simply not shown on a Mac. Jobs run on the Mac's own graphics, so they take longer than on
-a fast Windows PC; leave After Effects some room by closing other heavy apps during long jobs.
-
-### Install
-
-Download `EzFrames-X.Y.Z.pkg` from the latest release (or the website's download page), double-click it and follow
-the installer. It installs for your user only (no administrator password), then open After Effects and choose
-**Window > Extensions > EzFrames Plugin**. The first start asks you to accept the license and to choose a workspace
-folder, where EzFrames keeps its job files.
-
-The installer is signed by the developer and checked by Apple, so it opens like any other app's installer. If
-After Effects was open during the install, restart it once so the panel appears in the Extensions menu.
-
-### The Extreme pack
-
-Extreme, Depth Map and Normal Map need an optional download, the Extreme pack (smaller than its Windows twin: no
-NVIDIA TensorRT). Install it from **Utilities > System Check**: it downloads Python and PyTorch (about 200 MB) and
-the parts you tick. On disk it takes about 1.3 GB, 5.5 GB with High quality normals. High quality is offered on a Mac
-with 32 GB of memory or more, and it is slow there (a few minutes for a short clip): an overnight option. Remove
-the pack from the same row.
-
-Extreme interpolation runs on the Mac's graphics and is slow: about 2 seconds for each frame it writes at 1080p on
-an M2 (a 5-second 24 fps clip at 2x takes about 8 minutes), many times slower than on an NVIDIA card. Newer Macs
-are faster. It shines on fast motion; on slow motion Balanced looks almost the same in a fraction of the time.
-
-### Updates
-
-The panel checks for updates when it starts and installs a new version while After Effects runs, then reloads
-itself; nothing to download by hand. While a job runs, the update waits for it. Now and then an update changes
-how After Effects loads the panel; the panel then asks you to restart After Effects.
-
-To repair an install, run the latest `.pkg` again.
-
-### Uninstall
-
-In the panel, open **Utilities** and click **Uninstall EzFrames**. Choose whether to remove everything or to keep
-your settings, sign-in and downloaded packs (for a reinstall later), then click **Uninstall and Quit After
-Effects**. After Effects closes your project (it asks you to save any changes) and quits; EzFrames is then removed
-and a message tells you when it is done. If you cancel the save, nothing is removed until you quit After Effects
-yourself; to keep EzFrames after all, click **Cancel Uninstall** in Utilities.
-
-Your workspace folder, your footage and your After Effects projects are never touched. Delete the workspace folder
-yourself if you no longer need its job files.
-
-If the panel no longer opens, quit After Effects and run this in Terminal instead (add ` --keep-state` at the end
-to keep your settings and packs):
-
-```
-bash ~/Library/Application\ Support/Adobe/CEP/extensions/com.ezframes.plugin/uninstall_mac.sh
-```
-
-### Where EzFrames keeps its files
-
-- The plugin: `~/Library/Application Support/Adobe/CEP/extensions/com.ezframes.plugin`
-- Settings, sign-in, logs and the Extreme pack: `~/Library/Application Support/EzFramesPlugin`
-- Job files: the workspace folder you chose. **Utilities > Workspace > Purge Workspace** moves old jobs to the
-  Trash.
-
-### Troubleshooting
-
-- **The panel is not in Window > Extensions.** Run the `.pkg` again, then restart After Effects.
-- **A job fails.** In **Utilities > System Check**, click **Send a Job to Developer** and pick the job: it uploads
-  its clip, log and settings so we can look into it.
-- **Extreme, Depth Map or Normal Map runs out of memory.** Close other apps, use the Standard detail, or process a shorter
-  part of the clip. High quality normals need 32 GB.
