@@ -6,8 +6,8 @@ Windows: `EzFramesPluginInstaller-vX.Y.Z.exe`. Mac (Apple silicon): `EzFrames-X.
 
 ## Extreme pack
 
-The Extreme pack is an optional add-on for NVIDIA graphics cards. It unlocks two Interpolation
-Quality presets in the EzFrames panel:
+The Extreme pack is an optional add-on for NVIDIA graphics cards and, with fewer features, for AMD Radeon cards
+(see "On an AMD card" below) and Apple Silicon Macs (see "On a Mac" below). It unlocks two Quality presets under Interpolation in the EzFrames panel:
 
 - **Balanced Turbo (NVIDIA)**: the Balanced model on NVIDIA TensorRT, about 3x faster than Balanced
   on an RTX 4070 Ti.
@@ -16,24 +16,26 @@ Quality presets in the EzFrames panel:
   fast camera moves): less ghosting. On slow motion it looks almost the same as Balanced Turbo,
   which is about 4x faster. When you pick it, a yellow triangle next to Quality says the same.
 
-It also runs **Depth Map** (Timeline Actions): a steady grayscale depth pass of any layer, and
-**Upscale Turbo (NVIDIA)**: Real-CUGAN upscaling up to 2x about twice as fast (8 GB cards).
+It also runs:
+
+- **Depth Map**: a steady grayscale depth pass of any layer.
+- **Normal Map**: a colour clip of which way every surface faces, to relight your footage.
+- **Upscale Turbo (NVIDIA)**: Real-CUGAN upscaling up to 2x, about twice as fast (8 GB cards).
 
 Every other preset works without it.
 
 ### What it is
 
 A private runtime that lives in its own folder, `%LOCALAPPDATA%\EzFramesPlugin\trt`: Python,
-PyTorch, NVIDIA TensorRT, the Extreme, RIFE 4.25 and Depth Map model code and their trained weights, and
-Upscale Turbo's Real-CUGAN model files (8 GB cards). None of it is
-inside the plugin installer: the pack installer downloads it onto your computer from the official
-sources. It touches nothing system-wide (no system Python, no PATH changes, no drivers).
+PyTorch, NVIDIA TensorRT and the model files of the parts you pick. None of it is inside the plugin
+installer: the pack installer downloads it onto your computer from the sources listed under Privacy.
+It touches nothing system-wide (no system Python, no PATH changes, no drivers).
 
 - You pick what to install (see Install). Download: about 3.6 GB for the base (Python, PyTorch and NVIDIA
   TensorRT), plus each part you tick: Smoother motion (Balanced Turbo and Extreme) 100 MB, Upscale Turbo
   38 MB, Depth Map 120 MB, Normal Map 420 MB, Normal Map High quality 4.5 GB. On disk afterwards: about
-  5.5 GB without Normal Map High quality.
-- Install time (RTX 4070 Ti, fast connection, every part ticked, measured for 0.1.122): the first features work after
+  6 GB, or 11 GB with Normal Map High quality.
+- Install time (RTX 4070 Ti, fast connection, every part ticked): the first features work after
   about 7 minutes and Extreme after about 12; Depth Map and Upscale Turbo then prepare themselves in the background
   while you already work (about 6 more minutes). With fewer parts it is shorter; slower cards take longer, and a 6 GB
   card has no Extreme. Most of the time is preparing Balanced Turbo and Extreme for your card. On a 50 Mbit/s
@@ -42,23 +44,58 @@ sources. It touches nothing system-wide (no system Python, no PATH changes, no d
 
 ### Requirements
 
-- NVIDIA GeForce RTX 20-series or newer (Turing or later) with **6 GB of video memory** for the pack,
-  Balanced Turbo, Depth Map and Normal Map, **8 GB** for Extreme and Upscale Turbo, **10 GB** for Normal Map
-  High quality. The install offers only the parts your card can run. On 8 GB, Extreme at 1080p and Balanced Turbo at every
-  supported size fit. Extreme at 1440p, or with other programs using the GPU, may stop with "The GPU ran
-  out of memory" (`trt_vram`); close GPU-heavy apps or use Balanced Turbo.
+- NVIDIA GeForce RTX 20-series or newer (Turing or later) with **6 GB of video memory** for the pack, Balanced Turbo,
+  Depth Map and Normal Map, **8 GB** for Extreme and Upscale Turbo, **10 GB** for Normal Map High quality. The install
+  offers only the parts your card can run. On 8 GB, Extreme at 1080p and Balanced Turbo at every supported size fit.
+  Extreme at 1440p, or with other programs using the GPU, may stop with "The GPU ran out of memory" (`trt_vram`);
+  close GPU-heavy apps or use Balanced Turbo.
 - NVIDIA driver **580 or newer** (update it from nvidia.com or the NVIDIA app).
 - Windows 10 or 11, 64-bit.
 - Microsoft Visual C++ 2015-2022 Redistributable (x64). Most PCs already have it; if not, the
   installer stops and tells you.
-- Free space on the drive that holds your user profile (usually C:): about 10 GB while installing,
-  because the downloads and the installed files exist side by side until the end; about 5 GB after.
+- Free space on the drive that holds your user profile (usually C:): about 11 GB while installing
+  (about 19 GB with Normal Map High quality), because the downloads and the installed files exist side by
+  side until the end; about 6 GB after (11 GB).
+
+#### On an AMD card
+
+The AMD pack is a smaller download (Python and AMD's own PyTorch, no NVIDIA TensorRT) that runs **Extreme**, **Depth Map**
+and **Normal Map** on your Radeon card. Balanced Turbo and Upscale Turbo need an NVIDIA card. EzFrames sees which card you
+have and offers the right pack by itself.
+
+- **Cards**: Radeon RX 6600 and up, RX 7000 series, RX 9000 series, and the Radeon PRO cards of the same generations.
+  Older cards and graphics built into the processor do not work.
+- **Video memory**: **6 GB** for Depth Map and Normal Map, **8 GB** for Extreme and Depth Map High detail, **12 GB** for
+  Normal Map High quality.
+- **Driver**: a current AMD graphics driver, from amd.com or the AMD Software app.
+- **Download**: 1.3 to 2 GB for the base, depending on your card, plus the parts you tick (same sizes as below).
+- **Speed**: slower than on an NVIDIA card. On a Radeon PRO V710 (about an RX 7700 XT) at 1080p: Extreme about 2.8 frames a
+  second, Depth Map 1.9, Normal Map 1.6, Normal Map High quality 0.7. The results look the same.
+- **4K**: Extreme needs a card with more than 16 GB there; use Balanced or Quality. 1440p fits on 12 GB.
+- There are no engines to build. What this guide says about TensorRT, engines and NVIDIA drivers does not apply. Each
+  job takes 5 to 20 seconds to start, while AMD's software prepares itself for the clip's size.
+
+#### On a Mac
+
+The Mac pack is a smaller download (Python and PyTorch, no NVIDIA TensorRT) that runs **Extreme**, **Depth Map**
+and **Normal Map** on the Mac's own graphics. Balanced Turbo and Upscale Turbo need an NVIDIA card and are for Windows
+only.
+
+- **Needs**: an Apple Silicon Mac with **16 GB of memory**; Normal Map High quality needs **32 GB**.
+- **Download**: about 200 MB, plus the parts you tick: Extreme 75 MB, Depth Map 120 MB, Normal Map 420 MB, Normal Map
+  High quality 4.5 GB. On disk about 1.3 GB, or 5.5 GB with High quality, in
+  `~/Library/Application Support/EzFramesPlugin/trt`.
+- **Speed** at 1080p on an M2: Depth Map about 2.6 frames a second, Extreme and Normal Map Standard about 2 seconds a
+  frame, Normal Map High quality about 20 seconds a frame.
+- You install, add and remove parts the same way (see Install). Nothing has to be prepared for the graphics chip: every
+  part is ready as soon as the install ends. What this guide says about TensorRT, NVIDIA drivers, video memory and
+  preparing engines is for Windows.
 
 ### Install
 
-1. In the EzFrames panel open **System Check** and find the **Extreme pack** row. You also land there when you
-   pick something that needs the pack (Balanced Turbo, Extreme, the Depth & Normal Map button, Normal map,
-   Normal quality High) before it is installed: the Install button flashes.
+1. In the EzFrames panel open **Utilities**, then **System Check**, and find the **Extreme pack** row. You also land
+   there when you pick something that needs the pack (Balanced Turbo, Extreme, the Depth & Normal Map button, Normal
+   map, Normal quality High) before it is installed: the Install button flashes.
 2. Click **Install Extreme pack**. The button is greyed out, with the reason shown in the row, when
    your GPU does not qualify (see Troubleshooting).
 3. Tick the parts you want: **Smoother motion** (Balanced Turbo and Extreme; Balanced Turbo only on a 6 GB card),
@@ -67,25 +104,26 @@ sources. It touches nothing system-wide (no system Python, no PATH changes, no d
    Smoother motion). At least one part is needed.
 4. Click **Install**. By continuing you accept NVIDIA's TensorRT and CUDA licenses.
 
-**Adding a part later**: the row shows **Add to Extreme pack: ...** with the parts you do not have; click it and
-tick what to add. Or simply pick the feature in the panel (for example Normal quality High): a popup says how much
-it needs to download ("Normal Map High quality needs a one-time download of about 4.5 GB. Download it now?").
-**Download** fetches only that part in the background, with the progress in the row; run your job again when it
-has finished. **Not now** puts your previous choice back. For Upscale Turbo, the Upscale section shows **Add Upscale
-Turbo (38 MB download)** under its greyed-out checkbox. Adding a part never removes another, and Extreme pack
-features wait while it downloads.
+**Adding a part later**: the row shows **Add to Extreme pack: ...** with the parts you do not have; click it and tick
+what to add. Or simply pick the feature in the panel (for example Normal quality High): a popup says how much it needs
+to download ("Normal Map High quality needs a one-time download of about 4.5 GB. Download it now?"). **Download**
+fetches only that part in the background, with the progress under the job progress bar; run your job again when it has
+finished. **Not now** puts your previous choice back. For Upscale Turbo, the Upscale section shows **Add Upscale Turbo
+(38 MB download)** under its greyed-out checkbox. Adding a part never removes another, and Extreme pack features wait
+while it downloads.
 
 ### While it installs
 
-- The row shows the progress and the parts being installed, for example "Installing Balanced Turbo, Extreme 34%:
-  Installing PyTorch and TensorRT", with the downloaded amount during downloads. The steps: downloads, unpacking
-  Python, installing PyTorch and TensorRT, unpacking the model weights, recording file hashes, then building GPU
-  engines (the Balanced Turbo engine first, which also serves as the pack's self-check, then the five Extreme
-  engines for 1920x1080, about 5 minutes, shown one by one with the elapsed time; without Smoother motion a short
-  "Checking PyTorch and TensorRT on your graphics card" instead). It ends with "Installed".
+- A progress bar under the job progress bar (Timeline Actions) shows the install while it runs and disappears when
+  it ends; the row shows the same progress as text with the parts being installed, for example "Installing
+  Balanced Turbo, Extreme 34%: Installing PyTorch and TensorRT". Both show the downloaded amount during downloads.
+- The steps: downloads, unpacking Python, installing PyTorch and TensorRT, unpacking the model files, recording file
+  hashes, then building GPU engines (the Balanced Turbo engine first, which also serves as the pack's self-check, then
+  the five Extreme engines for 1920x1080, about 4 to 5 minutes, shown one by one with the elapsed time; without Smoother
+  motion a short "Checking PyTorch and TensorRT on your graphics card" instead). It ends with "Installed".
 - Balanced Turbo is ready as soon as its engine is built, a few minutes into the install: the row then says
-  "Installed; building Extreme engines 3/5 (flow)..." and Balanced Turbo jobs run. Depth Map and Extreme wait for
-  the install to finish.
+  "Installed; building Extreme engines 3/5 (flow)..." and Balanced Turbo jobs run. Extreme, Depth Map and Normal Map
+  wait for the install to finish.
 - If you ticked Upscale Turbo or Depth Map, the row then says "Installed. Preparing Upscale Turbo and Depth Map in
   the background." for a few minutes: everything already works, and a job that needs one of them just waits until
   it is ready.
@@ -99,7 +137,7 @@ features wait while it downloads.
 
 ### Use it
 
-Pick **Balanced Turbo (NVIDIA)** or **Extreme (NVIDIA)** under Interpolation Quality and run as
+Pick **Balanced Turbo (NVIDIA)** or **Extreme (NVIDIA)** under Quality (Interpolation) and run as
 usual. The first job at a resolution the pack has not seen yet builds GPU engines once; the job
 message then says "Building TensorRT engine 3/5 (flow) for this resolution (one-time)..." with the elapsed time.
 
@@ -108,23 +146,22 @@ message then says "Building TensorRT engine 3/5 (flow) for this resolution (one-
   back afterwards, so 1080x1920 uses it too); other sizes take a few minutes once.
 - After some plugin updates the first job rebuilds its engines once, the same way.
 
-**Depth Map** (Timeline Actions, **Depth Map on Selected Layer**) prepares itself for your graphics card
-once per detail level; Standard is already prepared right after the install. The first time you use a detail level
-that is not prepared yet, a popup says so first (**Continue** or **Cancel**), then that
-first job takes about 1 to 2 minutes longer (since 0.1.122; it was 5 to 9 before; RTX 4070 Ti, slower cards take
-longer), with the job message "Building Depth Map engine for this detail level (one-time)..." and the
-elapsed time. Cancelling it leaves nothing half-built: the next Depth Map job asks again. After that, every
-clip size and orientation runs right away. **Depth Map detail**: Standard (any 6 GB card) or High (8 GB;
-crisper edges and small near objects, a little slower). The depth layer comes with
-**Shift Edges** (Minimax) and **Feather** (Fast Box Blur) at 0: adjust them in Effect Controls.
+**Depth Map** (Timeline Actions, **Depth & Normal Map**: Output **Depth**, then **Depth Map on Selected Layer**)
+prepares itself for your graphics card once per detail level; Standard is prepared right after the install. The first
+time you use a detail level that is not prepared yet, a popup says so first (**Continue** or **Cancel**), then that
+first job takes about 1 to 2 minutes longer (RTX 4070 Ti; slower cards take longer), with the job message "Building
+Depth Map engine for this detail level (one-time)..." and the elapsed time. Cancelling it leaves nothing half-built:
+the next Depth Map job asks again. After that, every clip size and orientation runs right away. **Depth Map detail**:
+Standard (any 6 GB card) or High (8 GB; crisper edges and small near objects, about twice as long). The depth layer
+comes with **Shift Edges** (Minimax) and **Feather** (Fast Box Blur) at 0: adjust them in Effect Controls.
 
 With upscaling on, Extreme upscales the clip internally, but the output stays at your original
 resolution at every multiplier (a red **!** next to the Upscale multiplier says so when Extreme and
 Upscale are both on). This is because the Extreme model uses a lot of video memory. The output looks
 just as good. Balanced Turbo interpolates first, then upscales, when the upscaled size is above 4K.
 
-Limits: Extreme does not work on 4K clips; use Balanced Turbo or Quality there. On an 8 GB card, Extreme at 1440p may run out of video memory
-(see Requirements). Extreme output is not bit-for-bit repeatable: two runs of the same
+Limits: Extreme does not work on 4K clips; use Balanced Turbo or Quality there. On an 8 GB card, Extreme at 1440p may
+run out of video memory (see Requirements). Extreme output is not bit-for-bit repeatable: two runs of the same
 clip give tiny, invisible differences in the in-between frames. Kept frames are always identical.
 
 ### Upscale Turbo
@@ -161,19 +198,52 @@ seconds, and with Extreme x4 from 51 to 24 seconds. The result looks the same as
 ### Normal Map
 
 A **normal map** is a colour clip that tells, for every pixel, which way the surface faces. You use it to
-relight footage: in Blender, or with an After Effects relight plugin, lights then wrap around the
-characters as if they were 3D.
+relight footage: right in After Effects with **Relight Selected Layer** (below), in Blender, or with an After
+Effects relight plugin. Lights then wrap around the characters as if they were 3D.
 
-- **Where**: the **Depth & Normal Map** section. Pick **Output**: **Depth**, **Normal map** or **Both**, then
-  click the button (its text follows your choice). The new layer goes right above your layer, like a Depth Map
-  layer; **Revert** on it removes it. With **Both** you get two layers, the normal map above the depth.
+- **Where**: the **Depth & Normal Map** section of Timeline Actions. Pick **Output**: **Depth**, **Normal map** or
+  **Both**, then click the button (its text follows your choice). The new layer goes right above your layer, like a
+  Depth Map layer; **Revert** on it removes it. With **Both** you get two layers, the normal map above the depth.
 - **Transparency is kept**: if your layer is cut out (rotoscoped), the normal map has the same transparency.
 - **Speed**: about 7 frames a second at 1080p on an RTX 4070 Ti. No one-time preparation is needed for the normal
   map itself (Depth Map's one-time preparation still applies when you pick Both).
-- **Who gets it**: NVIDIA cards with 6 GB of video memory or more that have the Extreme pack with its Normal Map
-  part (420 MB; see Adding a part later). **Both** also needs the Depth Map part.
+- **Who gets it**: NVIDIA cards with 6 GB of video memory or more, and Macs with 16 GB of memory, that have the Extreme
+  pack with its Normal Map part (420 MB; see Adding a part later). **Both** also needs the Depth Map part.
+- **Normal quality**: **Standard**, or **High** (10 GB cards or a 32 GB Mac, the Normal Map High quality part, 4.5
+  GB). High makes people and objects read as real 3D shapes, but is slow: about 1.2 frames a second at 1080p on an RTX
+  4070 Ti, so a 5-second shot takes under 2 minutes.
+- **What footage**: anime, live action and game footage (cutscenes, trailers, gameplay) all work. On real faces
+  and people High is the clear pick: it shapes eyes, noses and lips and ignores coloured lighting. Standard keeps
+  more fine texture (cloth folds, crisp shapes in blurred backgrounds) and is about 8 times faster. A game's small
+  on-screen display (subtitles, compass, markers) is mostly ignored by both; big title text burned into the
+  footage shows as raised lettering in Standard, while High mostly ignores it.
 - **The colours**: camera space, X right, Y up, Z toward you (the usual "OpenGL" convention). A surface facing you
   is light purple (128, 128, 255).
+
+**Relight in After Effects** (free: it uses After Effects' own effects, no job runs):
+1. Select the Normal Map layer, or the clip you made it from, and click **Relight Selected Layer** in the
+   **Depth & Normal Map** section. Three layers appear above the normal map: **EzFrames Light 1**, **EzFrames
+   Relight 1** and **EzFrames Relight 1 Glow**. The normal map's own video is switched off, and so is the depth
+   map's if you made **Both**, so you see your clip, relit.
+2. **Move the light**: drag **EzFrames Light 1** in the viewer (it is selected). The light comes from where it is.
+3. **The knobs** are in the **Effect Controls** of **EzFrames Relight 1**:
+   - **Aim**: the point the light shines at (drag its crosshair in the viewer). The light's direction runs from Aim
+     to the light.
+   - **Light Height**: how high the light sits above the picture. Lower gives a grazing light and stronger relief;
+     higher gives a flatter, front-on light.
+   - **Falloff**: how fast the light fades with distance from the light. Higher fades sooner.
+   - **Intensity**: how bright the lit side glows.
+   - **Contrast**: how hard the step from lit to unlit is.
+   - **Light Color** and **Ambient**: the colour of the lit side and of the side in shadow.
+4. **Smooth shadows need a 16 bpc project.** In an 8 bpc project the shadows show steps, and the panel's status line
+   says so. Set it in **File > Project Settings**, **Color**.
+5. One **Ctrl+Z** removes it. Later, select any of its three layers and click **Revert**: the relight goes and the
+   normal map's (and depth map's) video comes back on. Reverting the normal map layer removes its relights too.
+6. Make the normal map again (same clip) and the relight follows the new one, keeping your light and knobs. A new
+   depth map of that clip comes in switched off while the relight is there.
+
+Good to know: the light shines in one direction across the whole picture and fades around the light, so it is not
+a lamp hanging in the scene. Two relights on the same clip darken each other instead of adding up.
 
 **Blender recipe** (one plane facing the camera):
 1. Add your original clip as an image sequence or movie on a plane that fills the camera view (an "Images as
@@ -185,38 +255,44 @@ characters as if they were 3D.
 ### Update and remove
 
 - **Update**: when a plugin update ships a newer PyTorch or TensorRT, the row says "update
-  available" and shows **Update Extreme pack** (about 4 GB, then the engines rebuild: about 10 minutes). It
+  available" and shows **Update Extreme pack** (about 4 GB, then the engines rebuild: about 13 minutes). It
   updates exactly the parts you have; your installed parts keep working until you update. New parts are never
   an update: add them when you want them (see Install). When a plugin update needs the newer PyTorch or TensorRT,
   the row says "update required" and the Extreme pack features wait until you update; picking one of them offers
   the update.
 - **A change that failed**: your installed parts keep working and **Retry** runs it again, unless it stopped
   while replacing Python, PyTorch or TensorRT: then the features wait until you click **Repair Extreme pack**.
-- **Remove**: **Remove Extreme pack** in the same row deletes the whole pack folder (about 5 GB,
-  engines included). Turbo and Extreme are unavailable until you install it again.
+- **Remove**: **Remove Extreme pack** in the same row deletes the whole pack folder (about 6 GB, or 11 GB with Normal
+  Map High quality). Balanced Turbo, Extreme, Upscale Turbo, Depth Map and Normal Map are unavailable until you
+  install it again.
 - **Uninstalling EzFrames** (Windows Settings > Apps) removes the pack too, unless it is installing
   at that moment; then delete `%LOCALAPPDATA%\EzFramesPlugin\trt` by hand once the install ends.
 
 ### Troubleshooting
 
-The full install log is `%LOCALAPPDATA%\EzFramesPlugin\trt\install.log`. **Export Diagnostics**
-(System Check) saves a file that includes its last lines and the pack status: attach it when you
-report a problem. The codes in parentheses are what the log and job results show.
+The full install log is `install.log` in the pack's folder: `%LOCALAPPDATA%\EzFramesPlugin\trt` on Windows,
+`~/Library/Application Support/EzFramesPlugin/trt` on a Mac. To report a problem, use **Send a Job to Developer**
+(Utilities > System Check): it lists your recent jobs, failed ones too, even after After Effects restarted, and sends
+the one you pick together with the install log's last lines and the pack status. The codes in parentheses are what the
+log and job results show.
 
 | You see | What to do |
 |---|---|
-| "...no NVIDIA GPU was detected" or "...none was found" (`no_nvidia_gpu`) | The pack needs an NVIDIA card. Use Balanced or Quality. |
+| "...no NVIDIA GPU was detected" or "...none was found" (`no_nvidia_gpu`) | The pack needs an NVIDIA card or a supported AMD card (see "On an AMD card"). Use Balanced or Quality. |
 | "...needs an RTX 20-series or newer NVIDIA GPU (found compute capability X)" | The card is too old for the CUDA version the pack uses. Use Balanced or Quality. |
 | "NVIDIA driver X is too old; needs 580 or newer." (`driver_too_old`) | Update the NVIDIA driver, restart After Effects, then install. |
 | "Extreme (NVIDIA) needs an NVIDIA GPU with 8 GB VRAM (found N GB)..." | Extreme needs 8 GB. Use Balanced Turbo (NVIDIA), which works on 6 GB. |
 | "The Extreme pack needs an NVIDIA GPU with 6 GB VRAM (found N GB)" | Cards under 6 GB are not supported. Use Balanced or Quality. |
+| "The Extreme pack needs a Mac with 16 GB of memory (found N GB)." | Macs with less memory cannot run the pack. |
+| "Normal Map High quality needs an NVIDIA GPU with 10 GB VRAM..." or "...a Mac with 32 GB of memory..." | Use Normal quality: Standard. |
 | "Depth Map is not installed. Add it from System Check (Utilities)." (or Normal Map, Normal Map High quality, Balanced Turbo, Extreme) | That part of the pack is not installed. Click "Add to Extreme pack: ..." in System Check and tick it, or pick the feature again and click Download. |
 | "N GB free, M GB needed" (`disk_space`) | Free space on the user-profile drive, then click Install again. |
 | "Install the Microsoft Visual C++ 2015-2022 Redistributable (x64) first..." (`vcredist_missing`) | Install it from Microsoft, then click Install again. |
+| `no_metal` (Mac) | PyTorch could not use the Mac's graphics. Restart the Mac and click Install again; if it repeats, report it (see above). |
 | `download_failed` | A download server did not answer. Check the connection (and any proxy or firewall rule for the hosts below), then click Install again; it resumes. |
 | `hash_mismatch` | A downloaded file was damaged or changed in transit. Click Install again; if it repeats, report it (see above). |
 | `pip_failed`, `split_failed`, `bad_lock`, `bad_input`, `internal` | An installer step failed. Click Install again; if it repeats, report it (see above). |
-| `no_cuda` during install, or a job failing `trt_no_cuda` | PyTorch could not reach the NVIDIA card. Update the driver and restart Windows. |
+| `no_cuda` during install, or a job failing `trt_no_cuda` | PyTorch could not reach the graphics card. Update its driver and restart Windows. |
 | `vram` during install, or a job failing `trt_vram` | The card ran out of video memory. Close other GPU-heavy apps (games, browsers with video, other renders) and retry. On an 8 GB card, Extreme above 1080p may not fit: use Balanced Turbo. |
 | `engine_build_failed`, or a job failing `trt_engine_build_failed` | Building a GPU engine failed (a job stops one after 60 minutes). Retry with fewer apps open; if it repeats, report it (see above). |
 | A job failing `trt_driver_failed` | Something unexpected in the pack. Retry; if it repeats, report it (see above). |
@@ -243,23 +319,31 @@ never uploads your footage: frames stay on your PC.
 
 | Host | What |
 |---|---|
-| `www.python.org` | Python 3.12 (embeddable package) |
-| `download.pytorch.org`, `download-r2.pytorch.org` | PyTorch and Torch-TensorRT |
-| `pypi.nvidia.com` | NVIDIA TensorRT |
-| `files.pythonhosted.org` (PyPI) | Small Python libraries (numpy, Pillow and others) |
-| `github.com` (EzFrames releases page, `trt-assets-v2` and `trt-assets-v3`) | The model code and weights, unmodified (v3: Upscale Turbo's model files) |
+| `www.python.org` | Python 3.12 (Windows) |
+| `download.pytorch.org`, `download-r2.pytorch.org` | PyTorch and Torch-TensorRT (Windows) |
+| `pypi.nvidia.com` | NVIDIA TensorRT (Windows, NVIDIA cards) |
+| `repo.amd.com` | AMD's PyTorch and its libraries (AMD cards, instead of the two rows above) |
+| `files.pythonhosted.org` (PyPI) | Python libraries (numpy, Pillow and others); on a Mac PyTorch too |
+| `github.com` (EzFrames releases page, `trt-assets-v2`, `trt-assets-v3` and `trt-assets-v4`) | The model code and weights, unmodified (v3: Upscale Turbo; v4: Normal Map) |
+| `github.com` (python-build-standalone) | Python 3.12 (Mac) |
 
 Only if a model file cannot be fetched from the EzFrames releases page, the installer falls back to
 the original sources: `github.com` (TNTwise's model release, and AmusementClub's vs-mlrt release for
 Upscale Turbo's model files), `raw.githubusercontent.com` (the
-authors' code at fixed versions), `huggingface.co` (the depth model's authors) and
-`drive.usercontent.google.com` (the authors' Google Drive copies). GitHub delivers release files through its own download servers.
+authors' code at fixed versions), `huggingface.co` (the depth and normal models' authors) and
+`drive.usercontent.google.com` (the authors' Google Drive copies). GitHub delivers release files through its own
+download servers.
 
 ### Third-party licenses
 
-Python (PSF license), PyTorch (BSD), NVIDIA TensorRT and CUDA (NVIDIA license terms, accepted when
-you install), and the model code and weights (MIT and Apache-2.0), which are
-listed with their sources and full license texts in
+Python (PSF license), PyTorch (BSD), NVIDIA TensorRT and CUDA (Windows with an NVIDIA card; NVIDIA license terms,
+accepted when you install), AMD's ROCm libraries (AMD cards; open-source licenses, mostly MIT), and the model code and weights (MIT and Apache-2.0; Normal Map High quality below), which are listed with
+their sources and full license texts in
 [THIRD_PARTY_NOTICES.txt](https://github.com/tcolangelo99/ezframes_plugin_releases/releases/download/trt-assets-v2/THIRD_PARTY_NOTICES.txt)
 on the [`trt-assets-v2` release](https://github.com/tcolangelo99/ezframes_plugin_releases/releases/tag/trt-assets-v2)
-(Upscale Turbo's model files: the [`trt-assets-v3` release](https://github.com/tcolangelo99/ezframes_plugin_releases/releases/tag/trt-assets-v3)).
+(Upscale Turbo's model files: the [`trt-assets-v3`
+release](https://github.com/tcolangelo99/ezframes_plugin_releases/releases/tag/trt-assets-v3); Normal Map's: the
+[`trt-assets-v4` release](https://github.com/tcolangelo99/ezframes_plugin_releases/releases/tag/trt-assets-v4)).
+
+Normal Map High quality: Powered by Stability AI. Its model files are licensed under the Stability AI Community
+License; a copy of the license and its notice install next to them.
