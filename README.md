@@ -21,6 +21,8 @@ It also runs:
 - **Depth Map**: a steady grayscale depth pass of any layer.
 - **Normal Map**: a colour clip of which way every surface faces, to relight your footage.
 - **Upscale Turbo (NVIDIA)**: Real-CUGAN upscaling up to 2x, about twice as fast (8 GB cards).
+- **Live in the timeline** with Balanced Turbo or Extreme: stretch or time remap a clip and the frames in between are made while
+  it plays. With Performance or Balanced, Live works without the pack.
 
 Every other preset works without it.
 
@@ -71,7 +73,7 @@ have and offers the right pack by itself.
 - **Download**: 1.3 to 2 GB for the base, depending on your card, plus the parts you tick (same sizes as below).
 - **Speed**: slower than on an NVIDIA card. On a Radeon PRO V710 (about an RX 7700 XT) at 1080p: Extreme about 2.8 frames a
   second, Depth Map 1.9, Normal Map 1.6, Normal Map High quality 0.7. The results look the same.
-- **4K**: Extreme needs a card with more than 16 GB there; use Balanced or Quality. 1440p fits on 12 GB.
+- **4K**: Extreme needs a card with more than 16 GB there; use Balanced. 1440p fits on 12 GB.
 - There are no engines to build. What this guide says about TensorRT, engines and NVIDIA drivers does not apply. Each
   job takes 5 to 20 seconds to start, while AMD's software prepares itself for the clip's size.
 
@@ -160,9 +162,42 @@ resolution at every multiplier (a red **!** next to the Upscale multiplier says 
 Upscale are both on). This is because the Extreme model uses a lot of video memory. The output looks
 just as good. Balanced Turbo interpolates first, then upscales, when the upscaled size is above 4K.
 
-Limits: Extreme does not work on 4K clips; use Balanced Turbo or Quality there. On an 8 GB card, Extreme at 1440p may
+Limits: Extreme does not work on 4K clips; use Balanced Turbo or Balanced there. On an 8 GB card, Extreme at 1440p may
 run out of video memory (see Requirements). Extreme output is not bit-for-bit repeatable: two runs of the same
 clip give tiny, invisible differences in the in-between frames. Kept frames are always identical.
+
+### Live in the timeline
+
+Tick **Live in the timeline** under Interpolation, pick a Quality, select a clip or a precomp and press Apply. EzFrames puts the
+effect **EzFrames Live** on it instead of writing a file with more frames. Then stretch it or time remap it as you like: the
+frames in between are made while you play or render. With Dead Frame Removal or Upscale ticked too, that job runs first and the
+effect goes on its result.
+
+- **Model**, on the effect, switches between Performance, Balanced, Balanced Turbo and Extreme at any time. Performance and Balanced
+  run on any graphics card with Vulkan. Balanced Turbo and Extreme need an NVIDIA card and the Extreme pack. Extreme looks best and is
+  the slowest. For clips larger than 1920 x 1080, and for upright ones, it needs a few minutes to get ready, once for each size.
+- **Freeze**, on the effect: tick it when the timing is right. EzFrames makes all frames of the clip once and keeps them, so the clip
+  previews fast and is not calculated again, also after you close After Effects. Untick it to change the timing or the
+  model. Frozen frames are in your workspace folder (about 80 MB for every second at 1080p) and count in its size; Purge Workspace
+  lists them. If you delete them, a frozen clip makes them again the next time it plays.
+
+- **First use**: Live is an effect inside After Effects, so its file goes into After Effects' plug-ins folder. Click
+  **Install**, answer Yes to the Windows prompt, save your project and restart After Effects. Balanced Turbo and Extreme also need
+  the Smoother motion part of the Extreme pack. A plugin update sometimes brings a newer effect: then the panel asks once more.
+- **Repeated frames have to be gone first**, as with any interpolation: use Dead Frame Removal, or cut them yourself.
+- **Scene cuts**: Live blends across a cut inside the clip. Split the clip at the cut.
+- **Size**: clips up to 3840 x 2160. Extreme needs more graphics memory: 4K does not fit a 12 GB card.
+- **A red strip across the top of a frame** means this frame could not be made and is not interpolated. The strip says why.
+  - "Getting ready": wait. The strips go away by themselves when the model is ready. Undo then shows one more step, "EzFrames Live is
+    ready"; it changes nothing in your project.
+  - Anything else, most often a graphics card that is out of memory or an Extreme pack that was being installed: close other programs
+    that use the graphics card, or pick another Model. If the strip stays, choose **Edit > Purge > All Memory & Disk Cache**: After
+    Effects then asks for every frame again.
+  - Never export with the strip in view.
+- **Sharing a project**: whoever opens it needs EzFrames with Live installed, or After Effects reports a missing effect.
+- **Graphics memory**: Live uses about 2 GB while you work with it, with Extreme about 4.5 GB. **Loaded models**, on the effect, shows
+  which models are on the graphics card now. A model unloads by itself 5 minutes after its last frame, or earlier when another model
+  needs the room. **Unload** next to a model does it at once; it loads again when a frame needs it.
 
 ### Upscale Turbo
 
@@ -265,6 +300,9 @@ a lamp hanging in the scene. Two relights on the same clip darken each other ins
 - **Remove**: **Remove Extreme pack** in the same row deletes the whole pack folder (about 6 GB, or 11 GB with Normal
   Map High quality). Balanced Turbo, Extreme, Upscale Turbo, Depth Map and Normal Map are unavailable until you
   install it again.
+- **EzFrames Live** goes when you uninstall EzFrames: Windows asks for your permission once more, because the file is in After
+  Effects' folder. If you say No it stays there and does nothing; delete `Plug-ins\EzFrames` in After Effects'
+  `Support Files` folder by hand.
 - **Uninstalling EzFrames** (Windows Settings > Apps) removes the pack too, unless it is installing
   at that moment; then delete `%LOCALAPPDATA%\EzFramesPlugin\trt` by hand once the install ends.
 
@@ -278,11 +316,11 @@ log and job results show.
 
 | You see | What to do |
 |---|---|
-| "...no NVIDIA GPU was detected" or "...none was found" (`no_nvidia_gpu`) | The pack needs an NVIDIA card or a supported AMD card (see "On an AMD card"). Use Balanced or Quality. |
-| "...needs an RTX 20-series or newer NVIDIA GPU (found compute capability X)" | The card is too old for the CUDA version the pack uses. Use Balanced or Quality. |
+| "...no NVIDIA GPU was detected" or "...none was found" (`no_nvidia_gpu`) | The pack needs an NVIDIA card or a supported AMD card (see "On an AMD card"). Use Balanced. |
+| "...needs an RTX 20-series or newer NVIDIA GPU (found compute capability X)" (`gpu_too_old`) | The card is too old for the CUDA version the pack uses. Use Balanced. |
 | "NVIDIA driver X is too old; needs 580 or newer." (`driver_too_old`) | Update the NVIDIA driver, restart After Effects, then install. |
 | "Extreme (NVIDIA) needs an NVIDIA GPU with 8 GB VRAM (found N GB)..." | Extreme needs 8 GB. Use Balanced Turbo (NVIDIA), which works on 6 GB. |
-| "The Extreme pack needs an NVIDIA GPU with 6 GB VRAM (found N GB)" | Cards under 6 GB are not supported. Use Balanced or Quality. |
+| "The Extreme pack needs an NVIDIA GPU with 6 GB VRAM (found N GB)" | Cards under 6 GB are not supported. Use Balanced. |
 | "The Extreme pack needs a Mac with 16 GB of memory (found N GB)." | Macs with less memory cannot run the pack. |
 | "Normal Map High quality needs an NVIDIA GPU with 10 GB VRAM..." or "...a Mac with 32 GB of memory..." | Use Normal quality: Standard. |
 | "Depth Map is not installed. Add it from System Check (Utilities)." (or Normal Map, Normal Map High quality, Balanced Turbo, Extreme) | That part of the pack is not installed. Click "Add to Extreme pack: ..." in System Check and tick it, or pick the feature again and click Download. |
@@ -303,6 +341,9 @@ log and job results show.
 | "Extreme engines are still building (3/5). Use Balanced Turbo meanwhile." | The install is finishing; use Balanced Turbo or wait for the row to say "Installed". |
 | "Extreme pack engines are still building... Depth Map is ready when System Check says Installed." | The same: Depth Map waits until the install has finished. |
 | "Depth Map High detail needs an NVIDIA GPU with 8 GB VRAM..." | Use Depth Map detail: Standard. |
+| "EzFrames Live was not installed: Windows did not get your permission." | Tick Live again, click Install and answer Yes in the Windows prompt. It closes by itself after about 2 minutes. |
+| "EzFrames Live takes clips up to 3840 x 2160..." | Use a smaller clip, or a lower Upscale factor. |
+| A red strip across the top of a stretched clip | See "Live in the timeline". |
 | No **Upscale Turbo (NVIDIA)** checkbox in the Upscale section | It needs the Extreme pack on an 8 GB NVIDIA card. |
 | The Upscale Turbo checkbox is greyed out with **Add Upscale Turbo (38 MB download)** under it | The pack does not have that part yet: click the button (or tick it under "Add to Extreme pack" in System Check). |
 | The Upscale Turbo checkbox is greyed out ("Turbo covers Real-CUGAN Standard and Quality up to 2x.") | Your upscale settings use the standard upscaler. Pick Real-CUGAN, Standard or Quality, at 2x or less. |
