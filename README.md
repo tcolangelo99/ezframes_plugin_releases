@@ -20,7 +20,7 @@ It also runs:
 
 - **Depth Map**: a steady grayscale depth pass of any layer.
 - **Normal Map**: a colour clip of which way every surface faces, to relight your footage.
-- **Upscale Turbo (NVIDIA)**: Real-CUGAN upscaling up to 2x, about twice as fast (8 GB cards).
+- **Upscale Turbo (NVIDIA)**: Real-CUGAN upscaling up to 2x, about twice as fast.
 - **Live in the timeline** with Balanced Turbo or Extreme: stretch or time remap a clip and the frames in between are made while
   it plays. With Performance or Balanced, Live works without the pack.
 
@@ -39,18 +39,18 @@ It touches nothing system-wide (no system Python, no PATH changes, no drivers).
   6 GB, or 11 GB with Normal Map High quality.
 - Install time (RTX 4070 Ti, fast connection, every part ticked): the first features work after
   about 7 minutes and Extreme after about 12; Depth Map and Upscale Turbo then prepare themselves in the background
-  while you already work (about 6 more minutes). With fewer parts it is shorter; slower cards take longer, and a 6 GB
-  card has no Extreme. Most of the time is preparing Balanced Turbo and Extreme for your card. On a 50 Mbit/s
+  while you already work (about 6 more minutes). With fewer parts it is shorter; slower cards take longer. Most of the time is preparing Balanced Turbo and Extreme for your card. On a 50 Mbit/s
   connection the download alone takes about 10 minutes more.
 - Nothing to configure.
 
 ### Requirements
 
-- NVIDIA GeForce RTX 20-series or newer (Turing or later) with **6 GB of video memory** for the pack, Balanced Turbo,
-  Depth Map and Normal Map, **8 GB** for Extreme and Upscale Turbo, **10 GB** for Normal Map High quality. The install
-  offers only the parts your card can run. On 8 GB, Extreme at 1080p and Balanced Turbo at every supported size fit.
-  Extreme at 1440p, or with other programs using the GPU, may stop with "The GPU ran out of memory" (`trt_vram`);
-  close GPU-heavy apps or use Balanced Turbo.
+- NVIDIA GeForce GTX 16-series, RTX 20-series or newer (Turing or later) with **4 GB of video memory**. Every part of the pack runs on
+  it, with the same picture quality as on a large card. What a small card pays is time: when little memory is free, Extreme,
+  Depth Map and Upscale Turbo switch by themselves to a way of working that needs less and is slower (Extreme at 1080p
+  about half as fast). With 8 GB or more they run at full speed at 1080p.
+- Larger clips need more: Extreme at 1440p needs 6 GB, at 4K 8 GB. If a job stops with "The GPU ran out of memory"
+  (`trt_vram`), close GPU-heavy apps or use Balanced Turbo.
 - NVIDIA driver **580 or newer** (update it from nvidia.com or the NVIDIA app).
 - Windows 10 or 11, 64-bit.
 - Microsoft Visual C++ 2015-2022 Redistributable (x64). Most PCs already have it; if not, the
@@ -67,13 +67,13 @@ have and offers the right pack by itself.
 
 - **Cards**: Radeon RX 6600 and up, RX 7000 series, RX 9000 series, and the Radeon PRO cards of the same generations.
   Older cards and graphics built into the processor do not work.
-- **Video memory**: **6 GB** for Depth Map and Normal Map, **8 GB** for Extreme and Depth Map High detail, **12 GB** for
-  Normal Map High quality.
+- **Video memory**: **4 GB**, and **6 GB** for Normal Map High quality.
 - **Driver**: a current AMD graphics driver, from amd.com or the AMD Software app.
 - **Download**: 1.3 to 2 GB for the base, depending on your card, plus the parts you tick (same sizes as below).
-- **Speed**: slower than on an NVIDIA card. On a Radeon PRO V710 (about an RX 7700 XT) at 1080p: Extreme about 2.8 frames a
-  second, Depth Map 1.9, Normal Map 1.6, Normal Map High quality 0.7. The results look the same.
-- **4K**: Extreme needs a card with more than 16 GB there; use Balanced. 1440p fits on 12 GB.
+- **Speed**: slower than on an NVIDIA card. One second of a 24 fps clip at 1080p on a Radeon PRO V710 (about an RX 7700 XT), with the
+  start: Extreme 17 seconds, Depth Map 14, Normal Map 10, Normal Map High quality 60. RX 6000 cards take longer for Depth Map and
+  Normal Map. The results look the same.
+- **Larger clips**: as on NVIDIA cards, Extreme at 1440p needs 6 GB, at 4K 8 GB.
 - There are no engines to build. What this guide says about TensorRT, engines and NVIDIA drivers does not apply. Each
   job takes 5 to 20 seconds to start, while AMD's software prepares itself for the clip's size.
 
@@ -100,9 +100,8 @@ only.
    map, Normal quality High) before it is installed: the Install button flashes.
 2. Click **Install Extreme pack**. The button is greyed out, with the reason shown in the row, when
    your GPU does not qualify (see Troubleshooting).
-3. Tick the parts you want: **Smoother motion** (Balanced Turbo and Extreme; Balanced Turbo only on a 6 GB card),
-   **Upscale Turbo** (8 GB cards), **Depth Map**, **Normal Map**, **Normal Map High quality** (10 GB cards). Each
-   shows its download size, and the total updates as you tick. The part you came for is already ticked (else
+3. Tick the parts you want: **Smoother motion** (Balanced Turbo and Extreme), **Upscale Turbo**, **Depth Map**,
+   **Normal Map**, **Normal Map High quality**. Each shows its download size, and the total updates as you tick. The part you came for is already ticked (else
    Smoother motion). At least one part is needed.
 4. Click **Install**. By continuing you accept NVIDIA's TensorRT and CUDA licenses.
 
@@ -154,7 +153,7 @@ time you use a detail level that is not prepared yet, a popup says so first (**C
 first job takes about 1 to 2 minutes longer (RTX 4070 Ti; slower cards take longer), with the job message "Building
 Depth Map engine for this detail level (one-time)..." and the elapsed time. Cancelling it leaves nothing half-built:
 the next Depth Map job asks again. After that, every clip size and orientation runs right away. **Depth Map detail**:
-Standard (any 6 GB card) or High (8 GB; crisper edges and small near objects, about twice as long). The depth layer
+Standard or High (crisper edges and small near objects, about twice as long). The depth layer
 comes with **Shift Edges** (Minimax) and **Feather** (Fast Box Blur) at 0: adjust them in Effect Controls.
 
 With upscaling on, Extreme upscales the clip internally, but the output stays at your original
@@ -162,8 +161,7 @@ resolution at every multiplier (a red **!** next to the Upscale multiplier says 
 Upscale are both on). This is because the Extreme model uses a lot of video memory. The output looks
 just as good. Balanced Turbo interpolates first, then upscales, when the upscaled size is above 4K.
 
-Limits: Extreme does not work on 4K clips; use Balanced Turbo or Balanced there. On an 8 GB card, Extreme at 1440p may
-run out of video memory (see Requirements). Extreme output is not bit-for-bit repeatable: two runs of the same
+Limits: Extreme is slow on 4K clips and needs a card with 8 GB there (see Requirements). Extreme output is not bit-for-bit repeatable: two runs of the same
 clip give tiny, invisible differences in the in-between frames. Kept frames are always identical.
 
 ### Live in the timeline
@@ -186,7 +184,7 @@ effect goes on its result.
   the Smoother motion part of the Extreme pack. A plugin update sometimes brings a newer effect: then the panel asks once more.
 - **Repeated frames have to be gone first**, as with any interpolation: use Dead Frame Removal, or cut them yourself.
 - **Scene cuts**: Live blends across a cut inside the clip. Split the clip at the cut.
-- **Size**: clips up to 3840 x 2160. Extreme needs more graphics memory: 4K does not fit a 12 GB card.
+- **Size**: clips up to 3840 x 2160. Extreme needs a card with 6 GB at 1440p and 12 GB at 4K.
 - **A red strip across the top of a frame** means this frame could not be made and is not interpolated. The strip says why.
   - "Getting ready": wait. The strips go away by themselves when the model is ready. Undo then shows one more step, "EzFrames Live is
     ready"; it changes nothing in your project.
@@ -206,9 +204,9 @@ takes about half the time. On an RTX 4070 Ti a 2-second 1080p clip upscaled to 4
 seconds, and with Extreme x4 from 51 to 24 seconds. The result looks the same as the standard upscaler
 (the pixels differ very slightly, too little to see).
 
-- **Who gets it**: NVIDIA cards with **8 GB of video memory** or more that have the Extreme pack with its
-  Upscale Turbo part. The checkbox appears in the Upscale section only on those cards (greyed out, with an **Add
-  Upscale Turbo** button, when the pack does not have the part). 6 GB cards keep the standard upscaler.
+- **Who gets it**: NVIDIA cards that have the Extreme pack with its Upscale Turbo part. The checkbox appears in the
+  Upscale section only on those cards (greyed out, with an **Add Upscale Turbo** button, when the pack does not have the
+  part).
 - **What it covers**: Real-CUGAN **Standard** and **Quality** at **1.5x** and **2x**, on clips up to 1080p
   (1920x1088, and portrait up to 1088x1920: it is turned on its side for Turbo and back afterwards). Every
   other setting uses the standard upscaler as before.
@@ -227,8 +225,8 @@ seconds, and with Extreme x4 from 51 to 24 seconds. The result looks the same as
   ran: "Completed (Upscale: Turbo)", "Completed (Upscale: Standard)", or "Upscale Turbo unavailable
   for this clip, used the standard upscaler".
 - **Space and memory**: its model files add about 38 MB to the pack, and each prepared setting about
-  4 MB. While it runs it uses about 4.3 GB of video memory; it never runs at the same time as Extreme or
-  Balanced Turbo, so an 8 GB card has room for both steps of a job.
+  4 MB. While it runs it uses about 4.3 GB of video memory at 1080p; with less free it works through the frame
+  in strips, down to 1.6 GB, with exactly the same picture. It never runs at the same time as Extreme or Balanced Turbo.
 
 ### Normal Map
 
@@ -242,11 +240,11 @@ Effects relight plugin. Lights then wrap around the characters as if they were 3
 - **Transparency is kept**: if your layer is cut out (rotoscoped), the normal map has the same transparency.
 - **Speed**: about 7 frames a second at 1080p on an RTX 4070 Ti. No one-time preparation is needed for the normal
   map itself (Depth Map's one-time preparation still applies when you pick Both).
-- **Who gets it**: NVIDIA cards with 6 GB of video memory or more, and Macs with 16 GB of memory, that have the Extreme
-  pack with its Normal Map part (420 MB; see Adding a part later). **Both** also needs the Depth Map part.
-- **Normal quality**: **Standard**, or **High** (10 GB cards or a 32 GB Mac, the Normal Map High quality part, 4.5
-  GB). High makes people and objects read as real 3D shapes, but is slow: about 1.2 frames a second at 1080p on an RTX
-  4070 Ti, so a 5-second shot takes under 2 minutes.
+- **Who gets it**: every card and Mac that runs the Extreme pack (see Requirements), with
+  its Normal Map part (420 MB; see Adding a part later). **Both** also needs the Depth Map part.
+- **Normal quality**: **Standard**, or **High** (the Normal Map High quality part, 4.5 GB; an AMD card needs 6 GB of
+  video memory, a Mac 32 GB of memory). High makes people and objects read as real 3D shapes, but is slow: about 1.2
+  frames a second at 1080p on an RTX 4070 Ti, so a 5-second shot takes under 2 minutes.
 - **What footage**: anime, live action and game footage (cutscenes, trailers, gameplay) all work. On real faces
   and people High is the clear pick: it shapes eyes, noses and lips and ignores coloured lighting. Standard keeps
   more fine texture (cloth folds, crisp shapes in blurred backgrounds) and is about 8 times faster. A game's small
@@ -309,20 +307,20 @@ a lamp hanging in the scene. Two relights on the same clip darken each other ins
 ### Troubleshooting
 
 The full install log is `install.log` in the pack's folder: `%LOCALAPPDATA%\EzFramesPlugin\trt` on Windows,
-`~/Library/Application Support/EzFramesPlugin/trt` on a Mac. To report a problem, use **Send a Job to Developer**
+`~/Library/Application Support/EzFramesPlugin/trt` on a Mac. To report a problem, use **Send a Report to Developer**
 (Utilities > System Check): it lists your recent jobs, failed ones too, even after After Effects restarted, and sends
-the one you pick together with the install log's last lines and the pack status. The codes in parentheses are what the
+the one you pick together with the install log's last lines and the pack status, or only the report when no job is
+involved. EzFrames Live has its own **Send Bug Report** button in the effect's controls. The codes in parentheses are what the
 log and job results show.
 
 | You see | What to do |
 |---|---|
 | "...no NVIDIA GPU was detected" or "...none was found" (`no_nvidia_gpu`) | The pack needs an NVIDIA card or a supported AMD card (see "On an AMD card"). Use Balanced. |
-| "...needs an RTX 20-series or newer NVIDIA GPU (found compute capability X)" (`gpu_too_old`) | The card is too old for the CUDA version the pack uses. Use Balanced. |
+| "...needs a GTX 16-series, RTX 20-series or newer NVIDIA GPU (found compute capability X)" (`gpu_too_old`) | The card is too old for the CUDA version the pack uses. Use Balanced. |
 | "NVIDIA driver X is too old; needs 580 or newer." (`driver_too_old`) | Update the NVIDIA driver, restart After Effects, then install. |
-| "Extreme (NVIDIA) needs an NVIDIA GPU with 8 GB VRAM (found N GB)..." | Extreme needs 8 GB. Use Balanced Turbo (NVIDIA), which works on 6 GB. |
-| "The Extreme pack needs an NVIDIA GPU with 6 GB VRAM (found N GB)" | Cards under 6 GB are not supported. Use Balanced. |
+| "The Extreme pack needs an NVIDIA GPU with 4 GB VRAM (found N GB)" (or "a graphics card with 4 GB VRAM") | Cards under 4 GB are not supported. Use Balanced. |
 | "The Extreme pack needs a Mac with 16 GB of memory (found N GB)." | Macs with less memory cannot run the pack. |
-| "Normal Map High quality needs an NVIDIA GPU with 10 GB VRAM..." or "...a Mac with 32 GB of memory..." | Use Normal quality: Standard. |
+| "Normal Map High quality needs an AMD card with 6 GB VRAM..." or "...a Mac with 32 GB of memory..." | Use Normal quality: Standard. |
 | "Depth Map is not installed. Add it from System Check (Utilities)." (or Normal Map, Normal Map High quality, Balanced Turbo, Extreme) | That part of the pack is not installed. Click "Add to Extreme pack: ..." in System Check and tick it, or pick the feature again and click Download. |
 | "N GB free, M GB needed" (`disk_space`) | Free space on the user-profile drive, then click Install again. |
 | "Install the Microsoft Visual C++ 2015-2022 Redistributable (x64) first..." (`vcredist_missing`) | Install it from Microsoft, then click Install again. |
@@ -331,7 +329,7 @@ log and job results show.
 | `hash_mismatch` | A downloaded file was damaged or changed in transit. Click Install again; if it repeats, report it (see above). |
 | `pip_failed`, `split_failed`, `bad_lock`, `bad_input`, `internal` | An installer step failed. Click Install again; if it repeats, report it (see above). |
 | `no_cuda` during install, or a job failing `trt_no_cuda` | PyTorch could not reach the graphics card. Update its driver and restart Windows. |
-| `vram` during install, or a job failing `trt_vram` | The card ran out of video memory. Close other GPU-heavy apps (games, browsers with video, other renders) and retry. On an 8 GB card, Extreme above 1080p may not fit: use Balanced Turbo. |
+| `vram` during install, or a job failing `trt_vram` | The card ran out of video memory. Close other GPU-heavy apps (games, browsers with video, other renders) and retry. Extreme above 1080p may not fit on a small card (see Requirements): use Balanced Turbo. |
 | `engine_build_failed`, or a job failing `trt_engine_build_failed` | Building a GPU engine failed (a job stops one after 60 minutes). Retry with fewer apps open; if it repeats, report it (see above). |
 | A job failing `trt_driver_failed` | Something unexpected in the pack. Retry; if it repeats, report it (see above). |
 | A job failing `trt_pack_missing` | The pack or a plugin file is missing. Install the pack again; if it still fails, run Repair from the Start menu. |
@@ -340,11 +338,10 @@ log and job results show.
 | "Extreme pack is still installing..." | Wait for the row to say "Installed". |
 | "Extreme engines are still building (3/5). Use Balanced Turbo meanwhile." | The install is finishing; use Balanced Turbo or wait for the row to say "Installed". |
 | "Extreme pack engines are still building... Depth Map is ready when System Check says Installed." | The same: Depth Map waits until the install has finished. |
-| "Depth Map High detail needs an NVIDIA GPU with 8 GB VRAM..." | Use Depth Map detail: Standard. |
 | "EzFrames Live was not installed: Windows did not get your permission." | Tick Live again, click Install and answer Yes in the Windows prompt. It closes by itself after about 2 minutes. |
 | "EzFrames Live takes clips up to 3840 x 2160..." | Use a smaller clip, or a lower Upscale factor. |
 | A red strip across the top of a stretched clip | See "Live in the timeline". |
-| No **Upscale Turbo (NVIDIA)** checkbox in the Upscale section | It needs the Extreme pack on an 8 GB NVIDIA card. |
+| No **Upscale Turbo (NVIDIA)** checkbox in the Upscale section | It needs the Extreme pack on an NVIDIA card. |
 | The Upscale Turbo checkbox is greyed out with **Add Upscale Turbo (38 MB download)** under it | The pack does not have that part yet: click the button (or tick it under "Add to Extreme pack" in System Check). |
 | The Upscale Turbo checkbox is greyed out ("Turbo covers Real-CUGAN Standard and Quality up to 2x.") | Your upscale settings use the standard upscaler. Pick Real-CUGAN, Standard or Quality, at 2x or less. |
 | "Upscale Turbo unavailable for this clip, used the standard upscaler" | Nothing to do: the clip was outside what Turbo covers (above 1080p) or Turbo hit a problem, so the standard upscaler did the job. If it happens on every 1080p clip, untick Upscale Turbo and report it (see above). |
