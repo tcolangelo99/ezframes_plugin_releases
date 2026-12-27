@@ -22,7 +22,7 @@ It also runs:
 - **Normal Map**: a colour clip of which way every surface faces, to relight your footage.
 - **Upscale Turbo (NVIDIA)**: Real-CUGAN upscaling up to 2x, about twice as fast.
 - **Live in the timeline** with Balanced Turbo or Extreme: stretch or time remap a clip and the frames in between are made while
-  it plays. With Performance or Balanced, Live works without the pack.
+  it plays. With Performance, Balanced or Extreme Lite, Live works without the pack.
 
 Every other preset works without it.
 
@@ -171,9 +171,12 @@ effect **EzFrames Live** on it instead of writing a file with more frames. Then 
 frames in between are made while you play or render. With Dead Frame Removal or Upscale ticked too, that job runs first and the
 effect goes on its result.
 
-- **Model**, on the effect, switches between Performance, Balanced, Balanced Turbo and Extreme at any time. Performance and Balanced
-  run on any graphics card with Vulkan. Balanced Turbo and Extreme need an NVIDIA card and the Extreme pack. Extreme looks best and is
-  the slowest. For clips larger than 1920 x 1080, and for upright ones, it needs a few minutes to get ready, once for each size.
+- **Model**, on the effect, switches between Performance, Balanced, Balanced Turbo, Extreme and Extreme Lite at any time. Performance,
+  Balanced and Extreme Lite run on any graphics card with Vulkan. Balanced Turbo and Extreme need an NVIDIA card and the Extreme pack.
+  Extreme looks best and is the slowest. For clips larger than 1920 x 1080, and for upright ones, it needs a few minutes to get ready,
+  once for each size.
+- **Extreme Lite** is close to Extreme on fast motion and needs no pack. It starts faster and takes less graphics memory, but in some
+  shots Extreme is cleaner. It only exists with Live. Its very first picture can take up to 20 seconds.
 - **Freeze**, on the effect: tick it when the timing is right. EzFrames makes all frames of the clip once and keeps them, so the clip
   previews fast and is not calculated again, also after you close After Effects. Untick it to change the timing or the
   model. Frozen frames are in your workspace folder (about 80 MB for every second at 1080p) and count in its size; Purge Workspace
@@ -257,26 +260,34 @@ Effects relight plugin. Lights then wrap around the characters as if they were 3
 1. Select the Normal Map layer, or the clip you made it from, and click **Relight Selected Layer** in the
    **Depth & Normal Map** section. Three layers appear above the normal map: **EzFrames Light 1**, **EzFrames
    Relight 1** and **EzFrames Relight 1 Glow**. The normal map's own video is switched off, and so is the depth
-   map's if you made **Both**, so you see your clip, relit.
+   map's if you made **Both**, so you see your clip, relit. **Relight look**, under the button, picks how the light starts:
+   **One light**, **From above**, **Edge light** (from behind, a bright rim) or **Warm and cool** (two lights).
 2. **Move the light**: drag **EzFrames Light 1** in the viewer (it is selected). The light comes from where it is.
-3. **The knobs** are in the **Effect Controls** of **EzFrames Relight 1**:
-   - **Aim**: the point the light shines at (drag its crosshair in the viewer). The light's direction runs from Aim
-     to the light.
+3. **The knobs** are in the light's own **Effect Controls** (select **EzFrames Light 1** and press **F3**):
    - **Light Height**: how high the light sits above the picture. Lower gives a grazing light and stronger relief;
      higher gives a flatter, front-on light.
    - **Falloff**: how fast the light fades with distance from the light. Higher fades sooner.
    - **Intensity**: how bright the lit side glows.
    - **Contrast**: how hard the step from lit to unlit is.
-   - **Light Color** and **Ambient**: the colour of the lit side and of the side in shadow.
-4. **Smooth shadows need a 16 bpc project.** In an 8 bpc project the shadows show steps, and the panel's status line
+   - **Light Color**: the colour of the lit side.
+
+   Two more are shared by all lights, in the Effect Controls of **EzFrames Relight 1**: **Ambient**, the colour of the side
+   in shadow, and **Aim**, the point the lights shine at (drag its crosshair in the viewer). A light's direction runs from Aim
+   to the light.
+4. **More lights**: the button now reads **Add a Light**, up to three per clip. Below it is the list of the clip's lights:
+   the eye switches a light on or off, a click on its name selects it (then **F3** for its knobs), the cross removes it, and
+   **Shadow color and aim** selects **EzFrames Relight 1**. A light you add starts softer than the first: raise its Intensity
+   if you want more.
+5. **Smooth shadows need a 16 bpc project.** In an 8 bpc project the shadows show steps, and the panel's status line
    says so. Set it in **File > Project Settings**, **Color**.
-5. One **Ctrl+Z** removes it. Later, select any of its three layers and click **Revert**: the relight goes and the
+6. One **Ctrl+Z** removes it. Later, select any of its layers and click **Revert**: the relight goes and the
    normal map's (and depth map's) video comes back on. Reverting the normal map layer removes its relights too.
-6. Make the normal map again (same clip) and the relight follows the new one, keeping your light and knobs. A new
+7. Make the normal map again (same clip) and the relight follows the new one, keeping your lights and knobs. A new
    depth map of that clip comes in switched off while the relight is there.
 
-Good to know: the light shines in one direction across the whole picture and fades around the light, so it is not
-a lamp hanging in the scene. Two relights on the same clip darken each other instead of adding up.
+Good to know: a light shines in one direction across the whole picture and fades around the light, so it is not
+a lamp hanging in the scene. A relight you made with 0.1.143 or older keeps its one light, with all knobs on **EzFrames
+Relight 1**: to use several lights, revert it and relight again.
 
 **Blender recipe** (one plane facing the camera):
 1. Add your original clip as an image sequence or movie on a plane that fills the camera view (an "Images as
