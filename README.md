@@ -28,8 +28,8 @@ Every other preset works without it.
 
 ### What it is
 
-A private runtime that lives in its own folder, `%LOCALAPPDATA%\EzFramesPlugin\trt`: Python,
-PyTorch, NVIDIA TensorRT and the model files of the parts you pick. None of it is inside the plugin
+A private runtime that lives in its own folder, on the drive you pick (see Install; normally
+`%LOCALAPPDATA%\EzFramesPlugin\trt`): Python, PyTorch, NVIDIA TensorRT and the model files of the parts you pick. None of it is inside the plugin
 installer: the pack installer downloads it onto your computer from the sources listed under Privacy.
 It touches nothing system-wide (no system Python, no PATH changes, no drivers).
 
@@ -55,9 +55,11 @@ It touches nothing system-wide (no system Python, no PATH changes, no drivers).
 - Windows 10 or 11, 64-bit.
 - Microsoft Visual C++ 2015-2022 Redistributable (x64). Most PCs already have it; if not, the
   installer stops and tells you.
-- Free space on the drive that holds your user profile (usually C:): about 11 GB while installing
-  (about 19 GB with Normal Map High quality), because the downloads and the installed files exist side by
-  side until the end; about 6 GB after (11 GB).
+- Free space on the drive you install to: about 11 GB while installing (about 20 GB with Normal Map High
+  quality), because the downloads and the installed files exist side by side until the end; about 6 GB after
+  (11 GB). The install window shows both numbers for the drive you picked.
+- A drive formatted as NTFS (built-in Windows drives are), inside the PC or plugged into it. Network drives, and USB drives
+  formatted as exFAT or FAT32, don't work.
 
 #### On an AMD card
 
@@ -85,8 +87,9 @@ only.
 
 - **Needs**: an Apple Silicon Mac with **16 GB of memory**; Normal Map High quality needs **32 GB**.
 - **Download**: about 200 MB, plus the parts you tick: Extreme 75 MB, Depth Map 120 MB, Normal Map 420 MB, Normal Map
-  High quality 4.5 GB. On disk about 1.3 GB, or 5.5 GB with High quality, in
-  `~/Library/Application Support/EzFramesPlugin/trt`.
+  High quality 4.5 GB. On disk about 1.3 GB, or 5.5 GB with High quality, normally in
+  `~/Library/Application Support/EzFramesPlugin/trt`. You can pick another drive (see Install); it has to be formatted as
+  APFS or Mac OS Extended.
 - **Speed** at 1080p on an M2: Depth Map about 2.6 frames a second, Extreme and Normal Map Standard about 2 seconds a
   frame, Normal Map High quality about 20 seconds a frame.
 - You install, add and remove parts the same way (see Install). Nothing has to be prepared for the graphics chip: every
@@ -103,7 +106,17 @@ only.
 3. Tick the parts you want: **Smoother motion** (Balanced Turbo and Extreme), **Upscale Turbo**, **Depth Map**,
    **Normal Map**, **Normal Map High quality**. Each shows its download size, and the total updates as you tick. The part you came for is already ticked (else
    Smoother motion). At least one part is needed.
-4. Click **Install**. By continuing you accept NVIDIA's TensorRT and CUDA licenses.
+4. **Install to** shows where the pack goes. To put it on another drive, click **Browse** and pick a folder: EzFrames makes a
+   folder `EzFramesPack` in it. The line below says how much room the install needs and how much that drive has.
+   A fast drive is worth it: jobs load the models from there.
+5. Click **Install**. By continuing you accept NVIDIA's TensorRT and CUDA licenses.
+
+**Moving a pack to another drive**: click **Remove Extreme pack**, then install it again and pick the new folder. It downloads
+again.
+
+**A pack on a drive that isn't connected**: the row says which folder is missing. Connect the drive and everything works again. If
+the drive now has another letter, click **Install Extreme pack** and pick the same folder again: EzFrames finds the pack in it and
+downloads only what is missing.
 
 **Adding a part later**: the row shows **Add to Extreme pack: ...** with the parts you do not have; click it and tick
 what to add. Or simply pick the feature in the panel (for example Normal quality High): a popup says how much it needs
@@ -306,19 +319,20 @@ Relight 1**: to use several lights, revert it and relight again.
   the update.
 - **A change that failed**: your installed parts keep working and **Retry** runs it again, unless it stopped
   while replacing Python, PyTorch or TensorRT: then the features wait until you click **Repair Extreme pack**.
-- **Remove**: **Remove Extreme pack** in the same row deletes the whole pack folder (about 6 GB, or 11 GB with Normal
-  Map High quality). Balanced Turbo, Extreme, Upscale Turbo, Depth Map and Normal Map are unavailable until you
+- **Remove**: **Remove Extreme pack** in the same row deletes the whole pack folder, on whichever drive it is (about 6 GB, or
+  11 GB with Normal Map High quality). Balanced Turbo, Extreme, Upscale Turbo, Depth Map and Normal Map are unavailable until you
   install it again.
 - **EzFrames Live** goes when you uninstall EzFrames: Windows asks for your permission once more, because the file is in After
   Effects' folder. If you say No it stays there and does nothing; delete `Plug-ins\EzFrames` in After Effects'
   `Support Files` folder by hand.
-- **Uninstalling EzFrames** (Windows Settings > Apps) removes the pack too, unless it is installing
-  at that moment; then delete `%LOCALAPPDATA%\EzFramesPlugin\trt` by hand once the install ends.
+- **Uninstalling EzFrames** (Windows Settings > Apps) removes the pack too, on whichever drive it is, unless it is installing
+  at that moment; then delete `%LOCALAPPDATA%\EzFramesPlugin\trt` by hand once the install ends. If the pack's drive isn't
+  connected, its `EzFramesPack` folder stays there; delete it by hand.
 
 ### Troubleshooting
 
 The full install log is `install.log` in the pack's folder: `%LOCALAPPDATA%\EzFramesPlugin\trt` on Windows,
-`~/Library/Application Support/EzFramesPlugin/trt` on a Mac. To report a problem, use **Send a Report to Developer**
+`~/Library/Application Support/EzFramesPlugin/trt` on a Mac (these also open a pack you put on another drive). To report a problem, use **Send a Report to Developer**
 (Utilities > System Check): it lists your recent jobs, failed ones too, even after After Effects restarted, and sends
 the one you pick together with the install log's last lines and the pack status, or only the report when no job is
 involved. EzFrames Live has its own **Send Bug Report** button in the effect's controls. The codes in parentheses are what the
@@ -333,7 +347,9 @@ log and job results show.
 | "The Extreme pack needs a Mac with 16 GB of memory (found N GB)." | Macs with less memory cannot run the pack. |
 | "Normal Map High quality needs an AMD card with 6 GB VRAM..." or "...a Mac with 32 GB of memory..." | Use Normal quality: Standard. |
 | "Depth Map is not installed. Add it from System Check (Utilities)." (or Normal Map, Normal Map High quality, Balanced Turbo, Extreme) | That part of the pack is not installed. Click "Add to Extreme pack: ..." in System Check and tick it, or pick the feature again and click Download. |
-| "N GB free, M GB needed" (`disk_space`) | Free space on the user-profile drive, then click Install again. |
+| "N GB free, M GB needed" (`disk_space`) | Make room on the drive the pack goes to, or pick another one under **Install to**, then click Install again. |
+| "The Extreme pack is in ..., and that folder isn't there right now." | The drive with the pack isn't connected. Connect it, or install the pack again on another drive. |
+| "This drive is formatted as exFAT..." or "The Extreme pack can't go on a network drive." | Pick a folder on an NTFS drive of this computer. |
 | "Install the Microsoft Visual C++ 2015-2022 Redistributable (x64) first..." (`vcredist_missing`) | Install it from Microsoft, then click Install again. |
 | `no_metal` (Mac) | PyTorch could not use the Mac's graphics. Restart the Mac and click Install again; if it repeats, report it (see above). |
 | `download_failed` | A download server did not answer. Check the connection (and any proxy or firewall rule for the hosts below), then click Install again; it resumes. |
