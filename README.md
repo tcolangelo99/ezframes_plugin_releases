@@ -130,7 +130,9 @@ while it downloads.
 
 - A progress bar under the job progress bar (Timeline Actions) shows the install while it runs and disappears when
   it ends; the row shows the same progress as text with the parts being installed, for example "Installing
-  Balanced Turbo, Extreme 34%: Installing PyTorch and TensorRT". Both show the downloaded amount during downloads.
+  Balanced Turbo, Extreme 34%: Installing PyTorch and TensorRT". During downloads both show the downloaded amount, the
+  speed and about how long the download still takes. The download is the first half of the bar, so 25% means that half of
+  it is there. "Waiting for the connection" means that nothing is arriving at the moment.
 - The steps: downloads, unpacking Python, installing PyTorch and TensorRT, unpacking the model files, recording file
   hashes, then building GPU engines (the Balanced Turbo engine first, which also serves as the pack's self-check, then
   the five Extreme engines for 1920x1080, about 4 to 5 minutes, shown one by one with the elapsed time; without Smoother
@@ -147,7 +149,7 @@ while it downloads.
 - You can keep working, close the panel or close After Effects: the install runs on its own and
   keeps going. Reopen the panel to see where it is.
 - There is no Cancel button. If the PC restarts or the install is stopped, the row says "Install
-  did not finish." Click Install again: it resumes and skips what is already done.
+  did not finish." Click Install again: it resumes and skips what is already done, also in the middle of a download.
 
 ### Use it
 
